@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "tauri": "tauri",
+    "dev:prepare-sidecars": "node ./scripts/prepare-sidecars.mjs --debug",
     "bundle:prepare-sidecars": "node ./scripts/prepare-sidecars.mjs",
     "bundle": "npm run bundle:prepare-sidecars && tauri build",
     "bundle:debug": "npm run bundle:prepare-sidecars && tauri build --debug",

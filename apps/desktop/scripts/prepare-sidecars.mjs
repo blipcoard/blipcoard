@@ -10,20 +10,25 @@ const targetTriple = execFileSync("rustc", ["--print", "host-tuple"], {
   encoding: "utf8"
 }).trim();
 const extension = process.platform === "win32" ? ".exe" : "";
+const debug = process.argv.includes("--debug");
+const profile = debug ? "debug" : "release";
 
 if (!targetTriple) {
   throw new Error("Unable to determine Rust host target triple");
 }
 
-execFileSync("cargo", ["build", "--release", "--bin", "blipd", "--bin", "blip"], {
-  cwd: repoRoot,
-  stdio: "inherit"
-});
+const cargoArgs = ["build"];
+if (!debug) {
+  cargoArgs.push("--release");
+}
+cargoArgs.push("--bin", "blipd", "--bin", "blip");
+
+execFileSync("cargo", cargoArgs, { cwd: repoRoot, stdio: "inherit" });
 
 mkdirSync(binariesDir, { recursive: true });
 
 for (const binary of ["blipd", "blip"]) {
-  const source = join(repoRoot, "target/release", `${binary}${extension}`);
+  const source = join(repoRoot, "target", profile, `${binary}${extension}`);
   const destination = join(binariesDir, `${binary}-${targetTriple}${extension}`);
   copyFileSync(source, destination);
   console.log(`prepared ${basename(destination)}`);

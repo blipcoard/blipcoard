@@ -556,7 +556,7 @@ fn daemon_needs_start(error: &std::io::Error, socket_path: &std::path::Path) -> 
 fn start_daemon_sidecar(app: &tauri::AppHandle) -> Result<(), DesktopError> {
     let sidecar = app
         .shell()
-        .sidecar("binaries/blipd")
+        .sidecar("blipd")
         .map_err(|error| DesktopError::Sidecar(error.to_string()))?;
     sidecar
         .spawn()
