@@ -1,3 +1,5 @@
+## [1.0.0-next.5](https://github.com/blipcoard/blipcoard/compare/v1.0.0-next.4...v1.0.0-next.5) (2026-12-29)
+
 ## [1.0.0-next.4](https://github.com/blipcoard/blipcoard/compare/v1.0.0-next.3...v1.0.0-next.4) (2026-08-16)
 
 ## [1.0.0-next.3](https://github.com/blipcoard/blipcoard/compare/v1.0.0-next.2...v1.0.0-next.3) (2026-07-04)
