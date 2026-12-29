@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "identifier": "com.acozy03.blipcoard",
   "build": {
-    "beforeDevCommand": "npm run dev",
+    "beforeDevCommand": "npm run dev:prepare-sidecars && npm run dev",
     "beforeBuildCommand": "npm run build",
     "devUrl": "http://localhost:5173",
     "frontendDist": "../dist"
